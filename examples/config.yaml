@@ -1,0 +1,45 @@
+# SpecDecode Example Configuration
+# Copy this file and modify for your own benchmarks
+
+model:
+  vocab_size: 32000
+  context_length: 2048
+  num_layers: 32
+
+generation:
+  num_tokens_to_generate: 512
+  draft_length: 5
+
+benchmark:
+  num_runs: 5
+  warmup_runs: 2
+  seed: 42
+
+strategies:
+  - name: random
+    params: {}
+  - name: ngram
+    params:
+      max_n: 5
+  - name: topk
+    params:
+      top_k: 10
+      temperature: 1.0
+  - name: block
+    params:
+      block_size: 3
+      diffusion_steps: 2
+      exploration_rate: 0.3
+
+verifiers:
+  - name: standard
+    params: {}
+  - name: stochastic
+    params:
+      temperature: 1.5
+  - name: greedy
+    params: {}
+
+output:
+  format: json
+  path: ./results/benchmark_results.json
